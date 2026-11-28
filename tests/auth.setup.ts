@@ -5,7 +5,7 @@ const authFile = path.join(__dirname, '../playwright/.auth/user.json');
 
 setup('authenticate', async ({ page }) => {
   // Perform authentication steps
-  await page.goto('https://www.saucedemo.com/');
+  await page.goto('https://www.saucedemo.com');
   await page.locator('[data-test="username"]').fill(process.env.SAUCEDEMO_USERNAME!);
   await page.locator('[data-test="password"]').fill(process.env.SAUCEDEMO_PASSWORD_HAPPY_PATH!);
   await page.locator('[data-test="login-button"]').click();
