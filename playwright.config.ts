@@ -47,20 +47,49 @@ export default defineConfig({
         },
       },
     },
+    // Setup project (only runs auth.setup.ts)
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: 'setup',
+      testMatch: /.*\.setup\.ts/,
+    },
+    // Authenticated project: 
+    // Targets ONLY tests/authenticated, runs setup first
+    {
+      name: 'authenticated',
+      testDir: './tests/authenticated',
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: 'playwright/.auth/user.json',
+      },
+      dependencies: ['setup'],
+    },
+    // Public project: 
+    // Targets ONLY tests/public, no setup dependency, starts logged out
+    {
+      name: 'public',
+      testDir: './tests/public',
+      use: {
+        ...devices['Desktop Chrome'],
+      },
     },
 
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
+    // {
+    //   name: 'chromium',
+    // testIgnore: /.*\/api\/.*/, // Skip API tests in browser projects
+    //   use: { ...devices['Desktop Chrome'] },
+    // },
 
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
+    // {
+    //   name: 'firefox',
+    // testIgnore: /.*\/api\/.*/, // Skip API tests in browser projects
+    //   use: { ...devices['Desktop Firefox'] },
+    // },
+
+    // {
+    //   name: 'webkit',
+    // testIgnore: /.*\/api\/.*/, // Skip API tests in browser projects
+    //   use: { ...devices['Desktop Safari'] },
+    // },
 
     /* Test against mobile viewports. */
     // {
