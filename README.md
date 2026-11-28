@@ -16,6 +16,30 @@ npx playwright install
 
 ## 🧪 Running Tests
 
-- **Run all tests:** `npx playwright test`
-- **Run in UI Mode:** `npx playwright test --ui`
-- **Debug tests:** `npx playwright test --debug`
+### Run All Suites
+* **Run all tests (UI + API):**
+  ```bash
+  npx playwright test
+  ```
+* **Run in interactive UI Mode:**
+  ```bash
+  npx playwright test --ui
+  ```
+* **Debug tests:**
+  ```bash
+  npx playwright test --debug
+  ```
+
+### Run Specific Projects
+* **Public UI tests (login happy/sad paths):**
+  ```bash
+  npx playwright test --project=public
+  ```
+* **Authenticated UI tests (runs login setup automatically):**
+  ```bash
+  npx playwright test --project=authenticated
+  ```
+* **API & Zod schema contract tests (headless, no browser launched):**
+  ```bash
+  npx playwright test --project=api
+  ```
