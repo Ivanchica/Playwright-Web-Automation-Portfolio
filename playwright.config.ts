@@ -34,6 +34,19 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+    // API Testing project
+    // Headless REST API & Zod schema contract tests (no browser context needed)
+    {
+      name: 'api',
+      testDir: './tests/api',
+      use: {
+        baseURL: 'https://dummyjson.com',
+        extraHTTPHeaders: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+        },
+      },
+    },
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
