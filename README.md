@@ -1,4 +1,5 @@
 # 🎭 Playwright Automation Project
+[![Playwright Tests](https://github.com/Ivanchica/Playwright-Web-Automation-Portfolio/actions/workflows/playwright.yml/badge.svg?branch=main&event=push)](https://github.com/Ivanchica/Playwright-Web-Automation-Portfolio/actions/workflows/playwright.yml)
 
 End-to-end testing pipeline infrastructure.
 
