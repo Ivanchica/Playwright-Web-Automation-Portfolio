@@ -52,10 +52,10 @@ export default defineConfig({
       name: 'setup',
       testMatch: /.*\.setup\.ts/,
     },
-    // Authenticated project: 
+    // Authenticated project, Chrome: 
     // Targets ONLY tests/authenticated, runs setup first
     {
-      name: 'authenticated',
+      name: 'authenticated chromium',
       testDir: './tests/authenticated',
       use: {
         ...devices['Desktop Chrome'],
@@ -63,31 +63,48 @@ export default defineConfig({
       },
       dependencies: ['setup'],
     },
-    // Public project: 
+    // Public project, Chrome: 
     // Targets ONLY tests/public, no setup dependency, starts logged out
     {
-      name: 'public',
+      name: 'public chromium',
       testDir: './tests/public',
       use: {
         ...devices['Desktop Chrome'],
       },
     },
+    // Public project, Firefox
+    // Targets ONLY tests/public, no setup dependency, starts logged out
+    {
+      name: 'public firefox',
+      testDir: './tests/public',
+      use: {
+        ...devices['Desktop Firefox'] },
+    },
+    // Public project, Safari
+    // Targets ONLY tests/public, no setup dependency, starts logged out
+    {
+      name: 'public webkit',
+      testDir: './tests/public',
+      use: { 
+        ...devices['Desktop Safari'] 
+      },
+    },
 
     // {
     //   name: 'chromium',
-    // testIgnore: /.*\/api\/.*/, // Skip API tests in browser projects
+    //  testIgnore: /.*\/api\/.*/, // Skip API tests in browser projects
     //   use: { ...devices['Desktop Chrome'] },
     // },
 
     // {
     //   name: 'firefox',
-    // testIgnore: /.*\/api\/.*/, // Skip API tests in browser projects
+    //  testIgnore: /.*\/api\/.*/, // Skip API tests in browser projects
     //   use: { ...devices['Desktop Firefox'] },
     // },
 
     // {
     //   name: 'webkit',
-    // testIgnore: /.*\/api\/.*/, // Skip API tests in browser projects
+    //  testIgnore: /.*\/api\/.*/, // Skip API tests in browser projects
     //   use: { ...devices['Desktop Safari'] },
     // },
 
