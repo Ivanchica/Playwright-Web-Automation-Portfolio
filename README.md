@@ -7,7 +7,8 @@ Personal QA automation portfolio built with **Playwright** and **TypeScript**. I
 
 ```text
 tests/
-├── api/             # API tests (checks endpoints and response data)
+├── api/             # API tests (validates status codes and headers, 
+|                    # JSON structure, and data types via UserSchema)
 ├── public/          # Login tests (valid and invalid login scenarios)
 └── authenticated/   # E2E shopping cart test (reuses saved login state)
 ```
