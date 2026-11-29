@@ -93,6 +93,17 @@ export default defineConfig({
     // ******************************
     // Test against mobile viewports 
     // ******************************
+    // Authenticated project, Mobile Safari: 
+    // Targets ONLY tests/authenticated, runs setup first
+    {
+      name: 'authenticated Mobile Safari',
+      testDir: './tests/authenticated',
+      use: {
+        ...devices['iPhone 15'],
+        storageState: 'playwright/.auth/user.json',
+      },
+      dependencies: ['setup'],
+    },
     // Public project, Mobile Chrome
     // Targets ONLY tests/public, no setup dependency, starts logged out
     {
