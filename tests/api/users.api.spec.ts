@@ -32,7 +32,7 @@ test.describe('Users REST API', () => {
     expect(body.id).toBeDefined();
   });
 
-  test('PUT & PATCH /users/1 - updates resource', async ({ request }) => {
+  test('PUT /users/1 - full resource update', async ({ request }) => {
     // Full update (PUT) using DummyJSON's firstName field
     const putResponse = await request.put('/users/1', {
       data: {
@@ -42,7 +42,9 @@ test.describe('Users REST API', () => {
     });
     expect(putResponse.status()).toBe(200);
     expect((await putResponse.json()).firstName).toBe('Chica Updated');
+  });
 
+  test('PATCH /users/1 - partial resource updats', async ({ request }) => {
     // Partial update (PATCH)
     const patchResponse = await request.patch('/users/1', {
       data: { email: 'new.chicaqa@example.com' },
@@ -50,6 +52,7 @@ test.describe('Users REST API', () => {
     expect(patchResponse.status()).toBe(200);
     expect((await patchResponse.json()).email).toBe('new.chicaqa@example.com');
   });
+
 
   test('DELETE /users/1 - removes resource', async ({ request }) => {
     const response = await request.delete('/users/1');
@@ -60,5 +63,8 @@ test.describe('Users REST API', () => {
   test('GET /users/9999 - handles 404 negative scenario', async ({ request }) => {
     const response = await request.get('/users/9999');
     expect(response.status()).toBe(404);
+
+    const body = await response.json();
+    expect(body.message).toContain('9999');
   });
 });
