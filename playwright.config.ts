@@ -96,7 +96,7 @@ export default defineConfig({
     // Authenticated project, Mobile Safari: 
     // Targets ONLY tests/authenticated, runs setup first
     {
-      name: 'authenticated Mobile Safari',
+      name: 'Authenticated Mobile Safari',
       testDir: './tests/authenticated',
       use: {
         ...devices['iPhone 15'],
