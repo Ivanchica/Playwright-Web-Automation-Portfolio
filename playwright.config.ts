@@ -90,6 +90,25 @@ export default defineConfig({
       },
     },
 
+    // ******************************
+    // Test against mobile viewports 
+    // ******************************
+    // Public project, Mobile Chrome
+    // Targets ONLY tests/public, no setup dependency, starts logged out
+    {
+      name: 'Public Mobile Chrome',
+      testDir: './tests/public',
+      use: { ...devices['Pixel 7'] },
+    },
+    // Public project, Mobile Safari
+    // Targets ONLY tests/public, no setup dependency, starts logged out
+    {
+      name: 'Public Mobile Safari',
+      testDir: './tests/public',
+      use: { ...devices['iPhone 15'] },
+    },
+
+
     // {
     //   name: 'chromium',
     //  testIgnore: /.*\/api\/.*/, // Skip API tests in browser projects
