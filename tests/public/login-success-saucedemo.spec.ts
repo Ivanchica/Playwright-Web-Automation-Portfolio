@@ -7,7 +7,7 @@ test('User can successfully log in and view dashboard', async ({ page }) => {
     const password = process.env.SAUCEDEMO_PASSWORD_HAPPY_PATH;
     // Safety check to fail early
     if (!username || !password) {
-        throw new Error('Missing environment variables for login credentials!');
+    throw new Error('Missing environment variables for login credentials - SAUCEDEMO_USERNAME and SAUCEDEMO_PASSWORD_HAPPY_PATH!');
     }
 
     // 2. Navigate to login
