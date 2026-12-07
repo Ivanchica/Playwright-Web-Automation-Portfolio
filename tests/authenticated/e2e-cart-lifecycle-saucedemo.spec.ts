@@ -1,12 +1,7 @@
-import { test, expect } from '@playwright/test';
-import { InventoryPage } from '../../pages/InventoryPage';
-import { CartPage } from '../../pages/CartPage';
-import { CheckoutPage } from '../../pages/CheckoutPage';
+// loginPage, inventoryPage, cartPage and checkoutPage are declared in fixtures
+import { test, expect } from '../../fixtures/base.fixture';
 
-test('Add and clear items from the cart, then checkout', async ({ page }) => {
-  const inventoryPage = new InventoryPage(page);
-  const cartPage = new CartPage(page);
-  const checkoutPage = new CheckoutPage(page);
+test('Add and clear items from the cart, then checkout', async ({ page, inventoryPage, cartPage, checkoutPage }) => {
 
   await test.step('Open Inventory page', async () => {
     await inventoryPage.goto();

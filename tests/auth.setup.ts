@@ -1,10 +1,10 @@
-import { test as setup, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
+// loginPage, inventoryPage, cartPage and checkoutPage are declared in fixtures
+import { test as setup, expect } from '../fixtures/base.fixture';
 import path from 'path';
 
 const authFile = path.join(__dirname, '../playwright/.auth/user.json');
 
-setup('authenticate', async ({ page }) => {
+setup('authenticate', async ({ page, loginPage }) => {
   const username = process.env.SAUCEDEMO_USERNAME;
   const password = process.env.SAUCEDEMO_PASSWORD_HAPPY_PATH;
 
@@ -12,7 +12,6 @@ setup('authenticate', async ({ page }) => {
     throw new Error('Missing variables from .env - SAUCEDEMO_USERNAME and SAUCEDEMO_PASSWORD_HAPPY_PATH!');
   }
 
-  const loginPage = new LoginPage(page);
   await loginPage.goto();
   await loginPage.fillCredentials(username, password);
 

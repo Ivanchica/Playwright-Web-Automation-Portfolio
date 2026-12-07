@@ -1,7 +1,7 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
+// loginPage, inventoryPage, cartPage and checkoutPage are declared in fixtures
+import { test , expect } from '../../fixtures/base.fixture';
 
-test('User can successfully log in and view dashboard', async ({ page }) => {
+test('User can successfully log in and view dashboard', async ({ page, loginPage }) => {
     // 1. Fetch credentials safely from the environment
     const username = process.env.SAUCEDEMO_USERNAME;
     const password = process.env.SAUCEDEMO_PASSWORD_HAPPY_PATH;
@@ -11,7 +11,6 @@ test('User can successfully log in and view dashboard', async ({ page }) => {
     }
 
     // 2. Navigate to login
-    const loginPage = new LoginPage(page);
     await loginPage.goto();
 
     // 3. Fill credentials
