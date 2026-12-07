@@ -20,7 +20,8 @@ jobs:
     - name: Run Playwright tests
       # Injected secrets as environment variables
       env:
-        SAUCEDEMO_USERNAME: ${{ secrets.SAUCEDEMO_STANDARD_USER }}
+        SAUCEDEMO_STANDARD_USER: ${{ secrets.SAUCEDEMO_STANDARD_USER }}
+        SAUCEDEMO_LOCKED_OUT_USER: ${{ secrets.SAUCEDEMO_LOCKED_OUT_USER }}
         SAUCEDEMO_PASSWORD_HAPPY_PATH: ${{ secrets.SAUCEDEMO_PASSWORD_HAPPY_PATH }}
         SAUCEDEMO_PASSWORD_SAD_PATH: ${{ secrets.SAUCEDEMO_PASSWORD_SAD_PATH }}
       run: npx playwright test
