@@ -8,6 +8,7 @@ export class LoginPage {
     readonly loginButton: Locator;
     readonly errorMessage: Locator;
     readonly inventoryHeaderTitle: Locator;
+    readonly errorButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -16,6 +17,7 @@ export class LoginPage {
         this.loginButton = page.locator('[data-test="login-button"]');
         this.errorMessage = page.locator('[data-test="error"]');
         this.inventoryHeaderTitle = page.locator('[data-test="primary-header"] .header_label .app_logo');
+        this.errorButton = page.locator('[data-test="error-button"]');
     }
 
     // Navigate to login
@@ -27,5 +29,9 @@ export class LoginPage {
         await this.usernameInput.fill(username);
         await this.passwordInput.fill(password);
         await this.loginButton.click();
+    }
+
+    async clickErrorButton() {
+        await this.errorButton.click();
     }
 }

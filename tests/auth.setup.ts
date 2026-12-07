@@ -5,11 +5,11 @@ import path from 'path';
 const authFile = path.join(__dirname, '../playwright/.auth/user.json');
 
 setup('authenticate', async ({ page, loginPage }) => {
-  const username = process.env.SAUCEDEMO_USERNAME;
+  const username = process.env.SAUCEDEMO_STANDARD_USER;
   const password = process.env.SAUCEDEMO_PASSWORD_HAPPY_PATH;
 
   if (!username || !password) {
-    throw new Error('Missing variables from .env - SAUCEDEMO_USERNAME and SAUCEDEMO_PASSWORD_HAPPY_PATH!');
+    throw new Error('Missing variables from .env - SAUCEDEMO_STANDARD_USER and SAUCEDEMO_PASSWORD_HAPPY_PATH!');
   }
 
   await loginPage.goto();
