@@ -3,7 +3,7 @@ import { test , expect } from '../../fixtures/base.fixture';
 
 test('User can successfully log in and view dashboard', async ({ page, loginPage }) => {
     // 1. Fetch credentials safely from the environment
-    const username = process.env.SAUCEDEMO_USERNAME;
+    const username = process.env.SAUCEDEMO_STANDARD_USER;
     const password = process.env.SAUCEDEMO_PASSWORD_HAPPY_PATH;
     // Safety check to fail early
     if (!username || !password) {

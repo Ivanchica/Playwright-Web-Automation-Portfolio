@@ -3,7 +3,7 @@ import { test , expect } from '../../fixtures/base.fixture';
 
 
 test('Customer login - Sad Path scenario', async ({ page, loginPage }) => {
-  const username = process.env.SAUCEDEMO_USERNAME;
+  const username = process.env.SAUCEDEMO_STANDARD_USER;
   const password = "wrong_password_1234";
 
   if (!username) {
