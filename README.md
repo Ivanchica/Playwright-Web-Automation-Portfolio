@@ -1,23 +1,30 @@
 # 🎭 Playwright Automation Project
 [![Playwright Tests](https://github.com/Ivanchica/Playwright-Web-Automation-Portfolio/actions/workflows/playwright.yml/badge.svg?branch=main&event=push)](https://github.com/Ivanchica/Playwright-Web-Automation-Portfolio/actions/workflows/playwright.yml)
 
-Personal QA automation portfolio built with **Playwright** and **TypeScript**. It covers basic UI flows, cross-browser/mobile checks, and API tests.
+Personal QA automation portfolio built with **Playwright** and **TypeScript**. It covers basic UI flows, cross-browser/mobile checks, API and hybrid tests.
 
 ## 📁 Project Structure
 
-```text
-tests/
-├── api/             # API tests (validates status codes and headers, 
-|                    # JSON structure, and data types via UserSchema)
-├── public/          # Login tests (valid and invalid login scenarios)
-└── authenticated/   # E2E shopping cart test (reuses saved login state)
-```
+- `factories/`: Generates test data via API
+- `fixtures/`: Custom Playwright setup and data cleanup
+- `pages/`: Page Object Models for UI interactions
+- `schemas/`: Zod schemas for API validation
+- `test-data/`: Static test inputs
+- `tests/`: Contains API, hybrid API-seeded, authenticated, and public test suites
+
+## ✨ Key Testing Patterns
+
+- **API Data Seeding & Cleanup:** Creates test users and data via API before tests run and deletes them automatically afterward.
+- **Factory & Fixture Architecture:** Separates test data creation from test assertions for cleaner, reusable tests.
+- **Schema Validation:** Validates API response structures and data types with Zod.
+- **Saved Login State:** Reuses browser sessions (`storageState`) to speed up authenticated UI tests.
 
 ## 🌐 Browsers & Devices Covered
 
 To keep test runs fast while still checking different browsers and screen sizes, tests are split into separate projects in `playwright.config.ts`:
 
-* **API (`api`):** Runs headless API checks without launching a browser.
+* **API (`tests/api`):** Runs headless API checks without launching a browser.
+* **API-Seeded Hybrid Flow (`tests/api-seeded`):** Runs on **Desktop Chrome**, creating fresh user and note data via API before verifying it in the web UI.
 * **Public Login Tests (`tests/public`):** Runs across **Desktop Chrome**, **Desktop Firefox**, **Desktop Safari (WebKit)**, **Mobile Chrome (Pixel 7)**, and **Mobile Safari (iPhone 15)** to catch layout or browser issues early.
 * **Authenticated Cart Flow (`tests/authenticated`):** Runs on **Desktop Chrome** and **Mobile Safari (iPhone 15)**. It uses a saved login session (`storageState`) so tests don't have to log in from scratch every time.
 
@@ -25,34 +32,20 @@ To keep test runs fast while still checking different browsers and screen sizes,
 
 ## 🚀 Getting Started
 
-### 1. Install Dependencies
-```bash
-npm install
-```
-
-### 2. Install Playwright Browsers
-```bash
-npx playwright install
-```
+1. **Install Dependencies:** `npm install`
+2. **Install Browsers:** `npx playwright install`
 
 ## 🧪 Running Tests
 
-* **Run all tests:**
-  ```bash
-  npx playwright test
-  ```
-* **Open Playwright UI Mode (great for watching and debugging tests):**
-  ```bash
-  npx playwright test --ui
-  ```
-* **Open the test report:**
-  ```bash
-  npx playwright show-report
-  ```
+- **All tests:** `npx playwright test`
+- **UI Mode:** `npx playwright test --ui`
+- **HTML Report:** `npx playwright show-report`
 
 ### Run Specific Projects
 * **API tests:**
   * `npx playwright test --project=api`
+* **API-seeded hybrid tests:**
+  * `npx playwright test --project="api-seeded chromium"`
 * **Desktop login tests:**
   * `npx playwright test --project="public chromium"`
   * `npx playwright test --project="public firefox"`
