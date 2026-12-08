@@ -4,6 +4,7 @@ import { validateSchema } from '../utils/schemaValidator';
 
 // Test suite covering GET, POST, PUT, PATCH, DELETE, 
 // status codes, headers, and Zod schema validation.
+// Targets: https://dummyjson.com
 test.describe('Users REST API', () => {
   test('GET /users/1 - validates status, headers, and schema', async ({ request }) => {
     const response = await request.get('/users/1');
