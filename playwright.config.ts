@@ -28,7 +28,7 @@ export default defineConfig({
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    // video: 'retain-on-failure',
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
   },
@@ -41,12 +41,17 @@ export default defineConfig({
       name: 'api',
       testDir: './tests/api',
       use: {
-        baseURL: 'https://dummyjson.com',
         extraHTTPHeaders: {
           'Accept': 'application/json',
           'Content-Type': 'application/json',
         },
       },
+    },
+
+    {
+      name: 'api-seeded chromium',
+      testDir: './tests/api-seeded',
+      use: { ...devices['Desktop Chrome'] },
     },
     // Setup project (only runs auth.setup.ts)
     {
