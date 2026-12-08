@@ -1,7 +1,8 @@
-import { z } from 'zod';
-
 // Schema matching the DummyJSON /users endpoint structure
 // https://dummyjson.com
+
+import { z } from 'zod';
+
 export const UserSchema = z.object({
   id: z.number(),
   firstName: z.string().min(1),
