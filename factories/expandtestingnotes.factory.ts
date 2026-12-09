@@ -2,7 +2,8 @@
  * @fileoverview API Factory for seeding users, auth tokens, and notes
  * against the ExpandTesting Notes REST API.
  * 
- * Encapsulates all API calls (register, login, createNote, deleteAccount) and payload generation
+ * Encapsulates all API calls (register, login, createNote, deleteAccount) 
+ * and payload generation (user data: name, email, password)
  */
 
 import { APIRequestContext, expect } from '@playwright/test';
