@@ -17,6 +17,7 @@ node_modules/
 # Local Environment Variables
 .env
 .env.*
+!.env.example
 
 # System Files & IDEs
 .DS_Store
