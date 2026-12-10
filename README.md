@@ -75,6 +75,6 @@ To keep test runs fast while still checking different browsers and screen sizes,
 ## ⚙️ Automated Runs (GitHub Actions)
 
 Tests run automatically via GitHub Actions on every push or pull request to `main`:
-* Installs Chrome, Firefox, and Safari (WebKit) on Ubuntu.
+* Runs tests inside the official Playwright Docker container with pre-installed Chromium, Firefox, and WebKit browsers.
 * Uses GitHub Secrets to keep test login credentials safe.
 * Uploads the HTML test report so failed runs can be inspected easily.
