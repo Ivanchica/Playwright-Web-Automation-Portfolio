@@ -37,6 +37,16 @@ jobs:
         SAUCEDEMO_PASSWORD_HAPPY_PATH: ${{ secrets.SAUCEDEMO_PASSWORD_HAPPY_PATH }}
         SAUCEDEMO_PASSWORD_SAD_PATH: ${{ secrets.SAUCEDEMO_PASSWORD_SAD_PATH }}
       run: npx playwright test
+
+      
+    - name: Upload Linux Snapshots
+      if: ${{ inputs.update_snapshots == true }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: linux-snapshots
+        path: tests/**/*-snapshots/*-linux.png
+        retention-days: 7
+
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
