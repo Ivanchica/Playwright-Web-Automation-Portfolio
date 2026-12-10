@@ -1,12 +1,6 @@
 name: Playwright Tests (Ubuntu Manual)
 on:
   workflow_dispatch: # Start manually in GitHub Actions
-    inputs:
-      update_snapshots:
-        description: 'Generate Linux baseline snapshots (standard_user)'
-        required: false
-        default: false
-        type: boolean
 jobs:
   test:
     timeout-minutes: 10
