@@ -1,12 +1,6 @@
 name: Playwright Tests (Ubuntu Manual)
 on:
   workflow_dispatch: # Start manually in GitHub Actions
-    inputs:
-      update_snapshots:
-        description: 'Generate Linux baseline snapshots (standard_user)'
-        required: false
-        default: false
-        type: boolean
 jobs:
   test:
     timeout-minutes: 10
@@ -20,14 +14,6 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
-
-    - name: Update Linux Baseline Snapshots
-      if: ${{ inputs.update_snapshots == true }}
-      env:
-        SAUCEDEMO_STANDARD_USER: ${{ secrets.SAUCEDEMO_STANDARD_USER }}
-        SAUCEDEMO_PASSWORD_HAPPY_PATH: ${{ secrets.SAUCEDEMO_PASSWORD_HAPPY_PATH }}
-      run: npx playwright test saucedemo-visual.spec.ts -g "standard_user" --update-snapshots
-    
     - name: Run Playwright tests
       # Injected secrets as environment variables
       env:
@@ -37,16 +23,6 @@ jobs:
         SAUCEDEMO_PASSWORD_HAPPY_PATH: ${{ secrets.SAUCEDEMO_PASSWORD_HAPPY_PATH }}
         SAUCEDEMO_PASSWORD_SAD_PATH: ${{ secrets.SAUCEDEMO_PASSWORD_SAD_PATH }}
       run: npx playwright test
-
-      
-    - name: Upload Linux Snapshots
-      if: ${{ inputs.update_snapshots == true }}
-      uses: actions/upload-artifact@v4
-      with:
-        name: linux-snapshots
-        path: tests/**/*-snapshots/*.png
-        retention-days: 7
-
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
