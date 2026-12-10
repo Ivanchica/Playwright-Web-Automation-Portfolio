@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test:visual:update": "npx playwright test saucedemo-visual.spec.ts -g \"standard_user\" --update-snapshots"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",

@@ -1,10 +1,20 @@
 # 🎭 Playwright Automation Project
-[![Playwright Tests](https://github.com/Ivanchica/Playwright-Web-Automation-Portfolio/actions/workflows/playwright.yml/badge.svg?branch=main&event=push)](https://github.com/Ivanchica/Playwright-Web-Automation-Portfolio/actions/workflows/playwright.yml)
+[![Playwright Tests (Docker)](https://github.com/Ivanchica/Playwright-Web-Automation-Portfolio/actions/workflows/playwright.yml/badge.svg?branch=main&event=push)](https://github.com/Ivanchica/Playwright-Web-Automation-Portfolio/actions/workflows/playwright.yml)
 
-Personal QA automation portfolio built with **Playwright** and **TypeScript**. It covers basic UI flows, cross-browser/mobile checks, API and hybrid tests.
+Personal QA automation portfolio built with **Playwright** and **TypeScript**. It covers basic UI flows, cross-browser/mobile checks, API, visual regression and hybrid tests.
+
+## 🐛 Defect Tracking & Visual Regression Testing
+
+This framework uses Playwright visual regression testing (`toHaveScreenshot()`) alongside clear, reproducible bug reports. Known UI defects are tracked using `test.fail()` so CI builds stay green while alerting the team if anything changes.
+
+- **[BUG-001: Misaligned Shopping Cart Icon (`visual_user`)](docs/BUG_REPORTS.md#bug-001-shopping-cart-icon-misaligned-in-header-for-visual_user)** — Caught via component-level visual comparison against the `standard_user` header baseline.
+
+![BUG-001 Visual Diff Preview](docs/images/bug-001-inventory-header-diff.png)
+
 
 ## 📁 Project Structure
 
+- `docs/`: Developer-ready bug reports and visual regression evidence
 - `factories/`: Generates test data via API
 - `fixtures/`: Custom Playwright setup and data cleanup
 - `pages/`: Page Object Models for UI interactions
@@ -46,7 +56,7 @@ To keep test runs fast while still checking different browsers and screen sizes,
   * `npx playwright test --project=api`
 * **API-seeded hybrid tests:**
   * `npx playwright test --project="api-seeded chromium"`
-* **Desktop login tests:**
+* **Desktop login and visual tests:**
   * `npx playwright test --project="public chromium"`
   * `npx playwright test --project="public firefox"`
   * `npx playwright test --project="public webkit"`
@@ -57,6 +67,10 @@ To keep test runs fast while still checking different browsers and screen sizes,
   * `npx playwright test --project="authenticated chromium"`
 * **Mobile cart flow:**
   * `npx playwright test --project="Authenticated Mobile Safari"`
+
+### Visual Regression Baselines
+* **Update baseline snapshots (using `standard_user`):**
+  * `npx playwright test saucedemo-visual.spec.ts -g "standard_user" --update-snapshots`
 
 ## ⚙️ Automated Runs (GitHub Actions)
 
