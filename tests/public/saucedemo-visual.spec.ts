@@ -1,6 +1,7 @@
 import { test , expect } from '../../fixtures/base.fixture';
 
 test.describe('SauceDemo - Header Visual Regression', () => {
+    test.skip(!!process.env.CI, 'Visual snapshots are baselined locally on Windows');
     test('standard_user establishes clean header baseline', async ({ page, loginPage, inventoryPage }) => {
         const username = process.env.SAUCEDEMO_STANDARD_USER;
         const password = process.env.SAUCEDEMO_PASSWORD_HAPPY_PATH;
