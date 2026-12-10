@@ -44,7 +44,7 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: linux-snapshots
-        path: tests/**/*-snapshots/*-linux.png
+        path: tests/**/*-snapshots/*.png
         retention-days: 7
 
     - uses: actions/upload-artifact@v4
