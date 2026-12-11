@@ -21,7 +21,7 @@ test.describe('Login - Negative Scenarios', () => {
     await loginPage.fillCredentials('', '');
     await expect(loginPage.errorMessage).toBeVisible();
 
-    await loginPage.clickErrorButton();
+    await loginPage.dismissErrorBanner();
     await expect(loginPage.errorMessage).toBeHidden();
   });
 });
