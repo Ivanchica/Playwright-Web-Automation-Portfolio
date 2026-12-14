@@ -1,5 +1,5 @@
 // loginPage, inventoryPage, cartPage and checkoutPage are declared in fixtures
-import { test as setup, expect } from '../fixtures/base.fixture';
+import { test as setup, expect } from '../fixtures/saucedemo.fixture';
 import path from 'path';
 
 const authFile = path.join(__dirname, '../playwright/.auth/user.json');

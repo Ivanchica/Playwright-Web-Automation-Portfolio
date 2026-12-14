@@ -3,7 +3,7 @@
  * Handles isolated APIRequestContext creation, data seeding, and account teardown.
  * 
  * Creates an isolated APIRequestContext, 
- * (POM) injects the seeded user and note into the test expandtestingnotes.api.spec.ts, 
+ * (POM) injects the seeded user and note into the test etnotes.api.spec.ts, 
  * and handles cleanup automatically.
  * https://practice.expandtesting.com
  */
@@ -13,19 +13,17 @@ import {
   request as playwrightRequest,
   APIRequestContext,
 } from '@playwright/test';
-import { NotesFactory, SeededUser, SeededNote } from '../factories/expandtestingnotes.factory';
-import { ExpandTestingNotesPage } from '../pages/ExpandTestingNotesPage';
+import { NotesFactory, SeededUser, SeededNote } from '../factories/etnotes.factory';
 
-type NotesFixtures = {
+type EtNotesApiFixtures = {
   notesApi: APIRequestContext;
   notesFactory: NotesFactory;
-  expandTestingNotesPage: ExpandTestingNotesPage;
   seededUser: SeededUser;
   seededNote: SeededNote;
 };
 
-export const test = base.extend<NotesFixtures>({
-  // 1. Isolated API client scoped to ExpandTesting
+export const test = base.extend<EtNotesApiFixtures>({
+  // Isolated API client scoped to ExpandTesting
   notesApi: async ({}, use) => {
     const apiContext = await playwrightRequest.newContext({
       baseURL: 'https://practice.expandtesting.com',
@@ -34,17 +32,12 @@ export const test = base.extend<NotesFixtures>({
     await apiContext.dispose();
   },
 
-  // 2. Factory instance
+  // Factory instance
   notesFactory: async ({ notesApi }, use) => {
     await use(new NotesFactory(notesApi));
   },
 
-  // 3. Page instance
-  expandTestingNotesPage: async ({ page }, use) => {
-    await use(new ExpandTestingNotesPage(page));
-  },
-
-  // 4. Seeds a fresh user + auth token, and deletes the account post-test
+  // Seeds a fresh user + auth token, and deletes the account post-test
   seededUser: async ({ page, notesFactory }, use) => {
     // Create a user via API
     const user = await notesFactory.createAuthenticatedUser();
@@ -58,7 +51,7 @@ export const test = base.extend<NotesFixtures>({
     await notesFactory.deleteAccount(user.token);
   },
 
-  // 5. Seeds a default note owned by the seededUser
+  // Seeds a default note owned by the seededUser
   seededNote: async ({ notesFactory, seededUser }, use) => {
     const note = await notesFactory.createNote(seededUser.token);
     await use(note);

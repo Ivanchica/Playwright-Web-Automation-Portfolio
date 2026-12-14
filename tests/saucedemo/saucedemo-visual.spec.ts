@@ -1,4 +1,4 @@
-import { test , expect } from '../../fixtures/base.fixture';
+import { test , expect } from '../../fixtures/saucedemo.fixture';
 
 test.describe('SauceDemo - Header Visual Regression', () => {
     test.skip(!!process.env.CI, 'Visual snapshots are baselined locally on Windows');
@@ -33,11 +33,7 @@ test.describe('SauceDemo - Header Visual Regression', () => {
         await loginPage.goto();
         await loginPage.fillCredentials(username, password);
         await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
-
         await expect(inventoryPage.headerContainer).toBeVisible();
-        // const header = page.locator('#header_container');
-        // await expect(header).toBeVisible();
-
         // Compares visual_user's header against standard_user's 'inventory-header.png' baseline
         // This assertion will fail on the pixel diff, which satisfies test.fail()
         await expect(inventoryPage.headerContainer).toHaveScreenshot('inventory-header.png');

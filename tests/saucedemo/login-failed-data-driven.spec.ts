@@ -1,11 +1,10 @@
-import { test , expect } from '../../fixtures/base.fixture';
+import { test , expect } from '../../fixtures/saucedemo.fixture';
 import { INVALID_LOGIN_SCENARIOS } from '../../test-data/login.data';
 
 
 test.describe('Login - Negative Scenarios', () => {
   for (const data of INVALID_LOGIN_SCENARIOS) {
     test(`displays error for ${data.scenario}`, async ({ page, loginPage }) => {
-      // const loginPage = new LoginPage(page);
 
       await loginPage.goto();
       await loginPage.fillCredentials(data.username, data.password);

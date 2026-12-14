@@ -1,5 +1,5 @@
 
-// Groups the checkout steps (Information, Overview, and Complete) to keep folder structure clean.
+// Groups the checkout steps (Information, Overview, and Complete)
 import { Page, Locator } from '@playwright/test';
 
 export class CheckoutPage {

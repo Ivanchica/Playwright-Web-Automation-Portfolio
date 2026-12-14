@@ -1,10 +1,10 @@
 import { test as base } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
-import { InventoryPage } from '../pages/InventoryPage';
-import { CartPage } from '../pages/CartPage';
-import { CheckoutPage } from '../pages/CheckoutPage';
+import { LoginPage } from '../pages/saucedemo/LoginPage';
+import { InventoryPage } from '../pages/saucedemo/InventoryPage';
+import { CartPage } from '../pages/saucedemo/CartPage';
+import { CheckoutPage } from '../pages/saucedemo/CheckoutPage';
 
-// all POMs encapsulated here
+// All POMs encapsulated here
 // Declare the types of my custom fixtures
 type SaucedemoFixtures = {
     loginPage: LoginPage;

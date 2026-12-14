@@ -1,10 +1,10 @@
 /**
  * @fileoverview Stateful CRUD validation tests for the ExpandTesting Notes API.
- * Relies on fixtures/notes.fixture.ts for pre-test user/note seeding and cleanup.
+ * Relies on fixtures/etnotes.fixture.ts for pre-test user/note seeding and cleanup.
  */
 
-import { test, expect } from '../../fixtures/expandtestingnotes.fixture';
-import { SingleNoteResponseSchema } from '../schemas/expandtestingnotes.schema';
+import { test, expect } from '../../fixtures/etnotes-api.fixture';
+import { SingleNoteResponseSchema } from '../../schemas/etnotes.schema';
 
 test.describe('Notes API - Stateful CRUD with Data Seeding', () => {
   test('retrieves a pre-seeded note by ID', async ({

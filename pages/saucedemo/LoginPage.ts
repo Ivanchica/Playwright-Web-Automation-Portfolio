@@ -31,7 +31,7 @@ export class LoginPage {
         await this.loginButton.click();
     }
 
-    async dismissErrorBanner() {
+    async dismissErrorBanner(): Promise<void> {
         await this.errorButton.click();
     }
 }
