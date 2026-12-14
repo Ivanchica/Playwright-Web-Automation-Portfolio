@@ -2,8 +2,8 @@
 // status codes, headers, and Zod schema validation.
 
 import { test, expect } from '@playwright/test';
-import { UserSchema } from '../schemas/dummyjson.schema';
-import { validateSchema } from '../utils/schemaValidator';
+import { UserSchema } from '../../schemas/dummyjson.schema';
+import { validateSchema } from '../../utils/schemaValidator';
 
 test.use({ baseURL: 'https://dummyjson.com' });
 

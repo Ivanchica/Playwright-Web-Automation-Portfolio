@@ -12,7 +12,7 @@
   "include": [
     "playwright.config.ts",
     "tests/**/*"
-  ],
+, "utils", "schemas"  ],
   "exclude": [
     "node_modules",
     "playwright-report",

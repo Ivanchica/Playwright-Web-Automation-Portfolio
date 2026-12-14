@@ -56,10 +56,11 @@ export default defineConfig({
       testDir: './tests/api-seeded',
       use: { ...devices['Desktop Chrome'] },
     },
-    // Setup project (only runs auth.setup.ts)
+
+    // Setup project (only runs saucedemo.auth.setup.ts)
     {
-      name: 'setup',
-      testMatch: /.*\.setup\.ts/,
+      name: 'saucedemo setup',
+      testMatch: /saucedemo\.auth\.setup\.ts/,
     },
     // Authenticated project, Chrome: 
     // Targets ONLY tests/authenticated, runs setup first
@@ -70,13 +71,17 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         storageState: 'playwright/.auth/user.json',
       },
-      dependencies: ['setup'],
+      dependencies: ['saucedemo setup'],
     },
     // Public project, Chrome: 
     // Targets ONLY tests/public, no setup dependency, starts logged out
     {
       name: 'public chromium',
-      testDir: './tests/public',
+      testMatch: [
+        '**/saucedemo/**/*.spec.ts',
+        '**/expand-testing-notes/**/*.spec.ts',
+        '**/shopify/**/*.spec.ts',
+      ],
       use: {
         ...devices['Desktop Chrome'],
       },
@@ -85,7 +90,11 @@ export default defineConfig({
     // Targets ONLY tests/public, no setup dependency, starts logged out
     {
       name: 'public firefox',
-      testDir: './tests/public',
+      testMatch: [
+        '**/saucedemo/**/*.spec.ts',
+        '**/expand-testing-notes/**/*.spec.ts',
+        '**/shopify/**/*.spec.ts',
+      ],
       use: {
         ...devices['Desktop Firefox'] },
     },
@@ -93,7 +102,11 @@ export default defineConfig({
     // Targets ONLY tests/public, no setup dependency, starts logged out
     {
       name: 'public webkit',
-      testDir: './tests/public',
+      testMatch: [
+        '**/saucedemo/**/*.spec.ts',
+        '**/expand-testing-notes/**/*.spec.ts',
+        '**/shopify/**/*.spec.ts',
+      ],
       use: { 
         ...devices['Desktop Safari'] 
       },
@@ -111,20 +124,26 @@ export default defineConfig({
         ...devices['iPhone 15'],
         storageState: 'playwright/.auth/user.json',
       },
-      dependencies: ['setup'],
+      dependencies: ['saucedemo setup'],
     },
     // Public project, Mobile Chrome
     // Targets ONLY tests/public, no setup dependency, starts logged out
     {
       name: 'Public Mobile Chrome',
-      testDir: './tests/public',
+      testMatch: [
+        '**/saucedemo/**/*.spec.ts',
+        '**/expand-testing-notes/**/*.spec.ts',
+      ],
       use: { ...devices['Pixel 7'] },
     },
     // Public project, Mobile Safari
     // Targets ONLY tests/public, no setup dependency, starts logged out
     {
       name: 'Public Mobile Safari',
-      testDir: './tests/public',
+      testMatch: [
+        '**/saucedemo/**/*.spec.ts',
+        '**/expand-testing-notes/**/*.spec.ts',
+      ],
       use: { ...devices['iPhone 15'] },
     },
 

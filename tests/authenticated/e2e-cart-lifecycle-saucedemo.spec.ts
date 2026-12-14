@@ -1,5 +1,5 @@
 // loginPage, inventoryPage, cartPage and checkoutPage are declared in fixtures
-import { test, expect } from '../../fixtures/base.fixture';
+import { test, expect } from '../../fixtures/saucedemo.fixture';
 
 test('Add and clear items from the cart, then checkout', async ({ page, inventoryPage, cartPage, checkoutPage }) => {
 
