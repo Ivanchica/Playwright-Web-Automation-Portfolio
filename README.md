@@ -20,7 +20,7 @@ This framework uses Playwright visual regression testing (`toHaveScreenshot()`) 
 - `pages/`: Page Object Models for UI interactions
 - `schemas/`: Zod schemas for API validation
 - `test-data/`: Static test inputs
-- `tests/`: Contains API, hybrid API-seeded, authenticated, and public test suites
+- `tests/`: Contains API, hybrid API-seeded, authenticated, and UI Login / E2E test suites
 
 ## ✨ Key Testing Patterns
 
@@ -35,7 +35,7 @@ To keep test runs fast while still checking different browsers and screen sizes,
 
 * **API (`tests/api`):** Runs headless API checks without launching a browser.
 * **API-Seeded Hybrid Flow (`tests/api-seeded`):** Runs on **Desktop Chrome**, creating fresh user and note data via API before verifying it in the web UI.
-* **Public Login Tests (`tests/public`):** Runs across **Desktop Chrome**, **Desktop Firefox**, **Desktop Safari (WebKit)**, **Mobile Chrome (Pixel 7)**, and **Mobile Safari (iPhone 15)** to catch layout or browser issues early.
+* **Public - UI E2E and Login Tests (`tests/expand-testing-notes`, `tests/saucedemo`, `tests/shopify`):** Runs across **Desktop Chrome**, **Desktop Firefox**, **Desktop Safari (WebKit)**, **Mobile Chrome (Pixel 7)**, and **Mobile Safari (iPhone 15)** to catch layout or browser issues early.
 * **Authenticated Cart Flow (`tests/authenticated`):** Runs on **Desktop Chrome** and **Mobile Safari (iPhone 15)**. It uses a saved login session (`storageState`) so tests don't have to log in from scratch every time.
 
 *(Note: Playwright emulates mobile screen sizes and touch events, which is great for automated checks, while real devices are still needed for testing real hardware performance.)*
@@ -44,6 +44,7 @@ To keep test runs fast while still checking different browsers and screen sizes,
 
 1. **Install Dependencies:** `npm install`
 2. **Install Browsers:** `npx playwright install`
+3. **Set Up Environment Variables:** Copy `.env.example` to `.env` and fill in your test credentials: `cp .env.example .env`
 
 ## 🧪 Running Tests
 
@@ -56,11 +57,11 @@ To keep test runs fast while still checking different browsers and screen sizes,
   * `npx playwright test --project=api`
 * **API-seeded hybrid tests:**
   * `npx playwright test --project="api-seeded chromium"`
-* **Desktop login and visual tests:**
+* **Desktop E2E, login and visual tests:**
   * `npx playwright test --project="public chromium"`
   * `npx playwright test --project="public firefox"`
   * `npx playwright test --project="public webkit"`
-* **Mobile login tests:**
+* **Mobile E2E and login tests:**
   * `npx playwright test --project="Public Mobile Safari"`
   * `npx playwright test --project="Public Mobile Chrome"`
 * **Desktop cart flow:**
