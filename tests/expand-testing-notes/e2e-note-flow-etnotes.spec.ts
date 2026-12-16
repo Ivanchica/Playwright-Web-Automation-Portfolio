@@ -1,11 +1,19 @@
+/**
+ * UI E2E test with account cleanup in afterEAch
+ * https://practice.expandtesting.com/notes/app
+ */
+
 import { test , expect } from '../../fixtures/etnotes-ui.fixture';
 
-test.afterEach(async ({ etNotesProfilePage }) => {
-    await etNotesProfilePage.goto();
+test.afterEach(async ( { etNotesProfilePage }, testInfo) => {
+    // If the test passed, the final test.step already deleted the account (skips the 2 seconds wait)
+    if (testInfo.status === testInfo.expectedStatus) return;
+    
     // Delete account only if it wasn't done in "user can delete account" test 
     // Wait up to 2 seconds for the button to appear.
     // If it doesn't appear (e.g., redirected to /login), catch the timeout and move on.
     try {
+        await etNotesProfilePage.goto();
         await etNotesProfilePage.deleteAccountButton.waitFor({ state: 'visible', timeout: 2000 });
         await etNotesProfilePage.deleteAccount();
     } catch {
