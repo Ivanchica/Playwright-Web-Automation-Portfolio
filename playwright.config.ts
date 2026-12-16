@@ -74,7 +74,7 @@ export default defineConfig({
       dependencies: ['saucedemo setup'],
     },
     // Public project, Chrome: 
-    // Targets ONLY tests/public, no setup dependency, starts logged out
+    // No setup dependency, starts logged out
     {
       name: 'public chromium',
       testMatch: [
@@ -87,7 +87,7 @@ export default defineConfig({
       },
     },
     // Public project, Firefox
-    // Targets ONLY tests/public, no setup dependency, starts logged out
+    // No setup dependency, starts logged out
     {
       name: 'public firefox',
       testMatch: [
@@ -99,7 +99,7 @@ export default defineConfig({
         ...devices['Desktop Firefox'] },
     },
     // Public project, Safari
-    // Targets ONLY tests/public, no setup dependency, starts logged out
+    // No setup dependency, starts logged out
     {
       name: 'public webkit',
       testMatch: [
