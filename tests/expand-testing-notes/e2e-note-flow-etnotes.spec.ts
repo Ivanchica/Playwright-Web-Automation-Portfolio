@@ -24,10 +24,12 @@ test.afterEach(async ( { etNotesProfilePage }, testInfo) => {
 test('Full UI e2e: register, login, create note, delete note, delete account', async( { page, etNotesLoginPage, etNotesRegisterPage, etNotesNotesPage, etNotesProfilePage }) => {
     // Unique user credentials and note titles per browser/run
     const randomNum = Math.floor(Math.random() * 8001) + 1000;
-    const userEmail = `e2e.user.${randomNum}@example.com`;
+    const randomLetters = Math.random().toString(36).replace(/[^a-z]/g, '').slice(0, 2);
+    const randomId = randomLetters + randomNum;
+    const userEmail = `e2e.user.${randomId}@example.com`;
     const userPassword = 'Password123!';
-    const userName =  `Any ${randomNum}`;
-    const noteTitle = `Note ${randomNum}`;
+    const userName =  `Any ${randomId}`;
+    const noteTitle = `Note ${randomId}`;
     const noteDescription = 'Test Note created after UI login';
 
     await test.step('user can register', async () => {
